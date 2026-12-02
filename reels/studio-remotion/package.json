@@ -17,7 +17,6 @@
     "vo": "node scripts/vo.mjs",
     "doc": "node scripts/content-doc.mjs",
     "produce": "node scripts/produce.mjs",
-    "publora": "node scripts/publora.mjs",
     "check:captions": "node scripts/check-captions.mjs",
     "broll": "node scripts/broll.mjs",
     "check:stock": "node scripts/check-stock.mjs",

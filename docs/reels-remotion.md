@@ -50,7 +50,7 @@ reels/
    ├─ src/footage/            footage engine: clips or brand stages, overlays, blocks, captions
    ├─ src/plan/               month plan → reels and 4:5 carousels
    ├─ src/reels/_starter/     the starter reel that `npm run new` copies
-   ├─ scripts/                produce, doc, broll, library, vo, publora, reel, new
+   ├─ scripts/                produce, doc, broll, library, vo, reel, new
    ├─ public/                 audio and clips you add (git-ignored)
    └─ out/                    your renders (git-ignored)
 ```

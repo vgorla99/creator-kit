@@ -62,14 +62,14 @@ function checklist(items) {
 
 function videoCard(v, n) {
   const ai = usesAi(v);
-  const scheduled = v.posting === "publora";
+  const scheduled = v.posting === "postiz";
   const pexels = v.beats.filter((b) => b.shot?.pexels).map((b) => b.shot.pexels);
   const steps = [
     `Watch the silent draft: <code>${itemDir(v)}video.mp4</code> + <code>cover.png</code>`,
     `Record the voice-over (script below, keep the break tags) and save it as <code>vo.mp3</code> in that folder`,
     `Tell Claude "the VO for ${v.id} is in" (or run <code>npm run produce -- ${esc(folder)} --final ${v.id}</code>) to render <code>final.mp4</code>`,
     ...(scheduled
-      ? [`Approve the schedule: Publora posts TikTok on ${esc(v.date)} ${esc(plan.defaults.videoTime)}`, `Post the Instagram Reel by hand (Instagram caption below, cover = <code>cover.png</code>)`]
+      ? [`Approve the schedule: Postiz posts TikTok on ${esc(v.date)} ${esc(plan.defaults.videoTime)}`, `Post the Instagram Reel by hand (Instagram caption below, cover = <code>cover.png</code>)`]
       : [`Post on TikTok at ${esc(plan.defaults.videoTime)} · cover = first frame`, `Post the Instagram Reel (Instagram caption below, cover = <code>cover.png</code>)`]),
     ...(ai ? ['⚠️ Turn on the AI label: "AI-generated content" (your own AI clips are in this video)'] : []),
     "Post the first comment right away and pin it",
@@ -147,7 +147,7 @@ const all = [...plan.videos.map((item) => ({ kind: "video", item })), ...plan.ca
 const weeks = plan.weeks.map((w) => weekSection(w, all.filter(({ item }) => item.date >= w.from && item.date <= w.to))).join("");
 const nFoot = plan.videos.filter((v) => v.line === "footage").length;
 const nMotion = plan.videos.length - nFoot;
-const nScheduled = plan.videos.filter((v) => v.posting === "publora").length;
+const nScheduled = plan.videos.filter((v) => v.posting === "postiz").length;
 const c = brand.visual.colors;
 const mark = brand.visual.wordmark ?? { prefix: brand.brand.name, suffix: "" };
 

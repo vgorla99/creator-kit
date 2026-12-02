@@ -72,7 +72,7 @@ function postText(v) {
   const courtesy = stock.filter((a) => !a.attributionRequired);
   return [
     `${v.id} — ${v.title}`,
-    `Date: ${v.date} ${plan.defaults.videoTime} · ${v.posting === "publora" ? "Publora schedules TikTok (after you approve), Instagram by hand" : "post by hand (TikTok + Instagram)"}`,
+    `Date: ${v.date} ${plan.defaults.videoTime} · ${v.posting === "postiz" ? "Postiz schedules TikTok (after you approve), Instagram by hand" : "post by hand (TikTok + Instagram)"}`,
     aiUsed(v) ? "⚠️ Turn on the AI label: \"AI-generated content\" (your own AI clips are in this video)" : "No AI label needed (stock clips / graphics only)",
     "Cover: TikTok = first frame · Instagram = cover.png",
     "",

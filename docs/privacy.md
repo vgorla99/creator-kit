@@ -23,7 +23,7 @@ Your brand file (`brand/brand.yaml`) and month plans (`plan.json`) are **not** i
 
 ## Keys: only in `.env`
 
-Some optional services need a key: Pexels and Pixabay (free B-roll), ElevenLabs (voice), Postiz and Publora (scheduling). They all go in one file, `.env`, in the kit folder. The setup creates it from `.env.example`.
+Some optional services need a key: Pexels and Pixabay (free B-roll), ElevenLabs (voice), Postiz (scheduling). They all go in one file, `.env`, in the kit folder. The setup creates it from `.env.example`.
 
 - **Open it** in any text editor (Notepad on Windows, TextEdit on Mac), paste the key after the `=`, save.
 - **Never** paste a key into chat with Claude, into `brand.yaml`, or into a screenshot you share. If you did by accident, make a new key at the service and delete the old one.

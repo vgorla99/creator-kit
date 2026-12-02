@@ -24,7 +24,6 @@
     "broll": "npm run broll -w reels/studio-remotion --",
     "library": "npm run library -w reels/studio-remotion --",
     "vo": "npm run vo -w reels/studio-remotion --",
-    "publora": "npm run publora -w reels/studio-remotion --",
     "fonts": "npm run fonts -w reels/studio-remotion",
     "typecheck": "npm run typecheck -w reels/studio-remotion",
     "check:captions": "npm run check:captions -w reels/studio-remotion",

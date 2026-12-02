@@ -33,7 +33,6 @@
       "Bash(postiz upload:*)",
       "Bash(postiz posts:create:*)",
       "Bash(postiz posts:delete:*)",
-      "Bash(npm run publora:*)",
       "Bash(npx wrangler:*)",
       "Bash(rm:*)"
     ],

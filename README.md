@@ -124,7 +124,6 @@ Keys for optional services go in `.env` (the setup creates it; every key is opti
 | `PIXABAY_API_KEY` | stock clips from Pixabay (free key: [pixabay.com/api/docs](https://pixabay.com/api/docs/)) |
 | `ELEVENLABS_API_KEY` | voice-over |
 | `POSTIZ_API_KEY`, `POSTIZ_API_URL` | scheduling with Postiz (see [Posting](#posting)), and the dashboard's queue and numbers |
-| `PUBLORA_API_KEY` | scheduling with Publora |
 
 </details>
 
