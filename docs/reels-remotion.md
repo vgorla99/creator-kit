@@ -113,6 +113,8 @@ A month is a folder in `reels/content/` with a `plan.json` (what to make) and a 
 }
 ```
 
+Each slide is `"Head | sub"` or `{ "layout": "...", "text": "Head | sub" }`. The five layouts are `cover`, `list`, `myth-fact` (head is the myth, crossed out; sub is the fact), `stat` (head is a big number) and `cta`. Plain strings get `cover` first, `cta` last and `list` in between. The example carousel uses each layout once.
+
 The example plan also shows `caption`, `hashtags`, `firstComment`, `igCaption` and `replies`, which go into each post's `post.txt`.
 
 ### Blocks (the graphic in the middle of a beat)

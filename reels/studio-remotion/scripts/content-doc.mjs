@@ -114,8 +114,9 @@ function videoCard(v, n) {
 
 function carouselCard(c, n) {
   const slides = c.slides.map((s, i) => {
-    const [head, sub] = s.split(" | ");
-    return `<li><span class="sn">${i + 1}</span><b>${esc(head)}</b>${sub ? ` — ${esc(sub)}` : ""}</li>`;
+    const [head, sub] = (typeof s === "string" ? s : s.text).split(" | ");
+    const tag = typeof s === "string" || !s.layout ? "" : ` <code>${esc(s.layout)}</code>`;
+    return `<li><span class="sn">${i + 1}</span><b>${esc(head)}</b>${sub ? ` — ${esc(sub)}` : ""}${tag}</li>`;
   });
   return `
 <section class="card carousel" id="${c.id}">
