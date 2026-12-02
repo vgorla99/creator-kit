@@ -16,6 +16,7 @@ The person you are helping is a creator, usually not a developer. They can insta
 | write a motion brief before building | `motion-brief` + `motion-vocabulary` |
 | find B-roll (own footage, Wikimedia, Pexels, Pixabay), licences logged | `broll-scout` |
 | comment a keyword → DM with the free guide (CreatorFlow), saved replies | `dm-autoreplies` |
+| turn a method into a branded PDF guide (free or paid) | `product-builder` |
 | schedule or post, pull numbers | `post-video` |
 | plan next month from the numbers | `content-calendar-from-analytics` |
 | research a niche for a site | `niche-research` |
@@ -42,6 +43,7 @@ Third-party skills (virality, ab-hook-tester, humanizer, watch, the engine and s
 | `reels/dashboard/` | local dashboard (review, captions, calendar, numbers, Style rounds): `npm run dashboard` → http://localhost:5180 |
 | `reels/content/` | `00_Ideas` → `00_Ready` → `01_Live`, `_metrics/metrics.csv`, month plans `<yyyy-mm>/` |
 | `reels/sounds/` | sound index; packs stay local |
+| `products/` | PDF guides: `<slug>/text/` pages, `build/render.py` + `check.py`, shared engine in `_kit/` |
 | `sites/template/` | the website (React + Vite + Tailwind) |
 | `setup/` | setup scripts, doctor, skills lock and patches |
 | `docs/` | guides for humans: reels, posting, site launch |

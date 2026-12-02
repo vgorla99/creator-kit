@@ -127,6 +127,16 @@ function checks() {
       },
       fix: "Open Claude Code in this folder and type /brand-intake, or fix the lines listed above and run `npm run brand:check`.",
     },
+    {
+      name: "PDF builder for /product-builder (optional)",
+      check: () => {
+        const r = run("uv", ["run", "--quiet", "--with", "pymupdf", "python", join("products", "_kit", "pdfkit.py"), "--doctor"]);
+        // Optional: everything else works without it, so a miss is reported but never fails the check.
+        const last = r.out.split("\n").pop() ?? "";
+        return { ok: true, detail: r.ok ? last : `not ready (${last.slice(0, 120)}); install Google Chrome or run the setup again` };
+      },
+      fix: "",
+    },
   ];
 
   if (choices.parts.includes("reels")) {

@@ -65,3 +65,7 @@ reels/style/*
 setup/.cache/
 setup/logs/
 setup/.choices.json
+
+# PDF products: the PDF and its HTML are rebuilt from text/ (render.py)
+products/*/*.pdf
+products/*/build/*.html

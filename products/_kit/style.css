@@ -1,0 +1,40 @@
+/* PDF product style. Colours and fonts arrive as CSS variables from brand.yaml
+   (--dark --light --primary --secondary --tertiary --display --body). */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10.5pt/1.55 var(--body); color: var(--dark); background: var(--light); }
+
+.page { width: 210mm; min-height: 297mm; padding: 20mm 20mm 22mm 26mm; position: relative; page-break-after: always; break-after: page; }
+.page::before { content: ""; position: absolute; left: 12mm; top: 20mm; width: 4px; height: 36mm; background: var(--primary); border-radius: 2px; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
+h1 { font-size: 30pt; margin-bottom: 6mm; }
+h2 { font-size: 16pt; margin: 8mm 0 3mm; color: var(--tertiary); }
+h3 { font-size: 12.5pt; margin: 5mm 0 1.5mm; }
+h1 + p, h2:first-child { margin-top: 0; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+strong { font-weight: 700; }
+a { color: var(--tertiary); }
+blockquote { margin: 4mm 0; padding: 3mm 5mm; border-left: 3px solid var(--secondary); background: color-mix(in srgb, var(--secondary) 10%, var(--light)); }
+table { border-collapse: collapse; width: 100%; margin: 3mm 0 5mm; font-size: 9.5pt; }
+th, td { text-align: left; padding: 2mm 3mm; border-bottom: 1px solid color-mix(in srgb, var(--dark) 15%, transparent); vertical-align: top; }
+th { font-family: var(--display); }
+figure { margin: 4mm 0; } img { max-width: 100%; } figcaption { font-size: 8.5pt; opacity: .7; }
+
+.tag { font: 600 6.5pt var(--body); text-transform: uppercase; letter-spacing: .06em; padding: .4mm 1.6mm; border-radius: 1mm; background: var(--secondary); color: var(--light); margin-left: 1mm; }
+sup { font-size: 6.5pt; margin-left: .5mm; }
+.review { background: #fff3a0; color: #3a3000; font-size: 8.5pt; padding: .5mm 1.5mm; border-radius: 1mm; }
+
+.cover { background: var(--tertiary); color: var(--light); display: flex; flex-direction: column; justify-content: center; padding: 26mm; }
+.cover::before { top: 26mm; height: 60mm; }
+.cover h1 { font-size: 38pt; max-width: 150mm; }
+.cover .mark { font: 700 14pt var(--display); letter-spacing: .12em; margin: 0 0 14mm; }
+.cover .mark span { color: var(--primary); margin-left: 2mm; }
+.cover .pitch { font-size: 13pt; max-width: 140mm; opacity: .9; }
+.cover .by { margin-top: auto; opacity: .75; }
+
+.sources ol { font-size: 9pt; }

@@ -170,6 +170,7 @@ if ($WantSites) { Write-Log '    - website template (sites/template)' }
 Write-Log ('  Download the skills for ' + ($PartList -join ' + ') + $(if ($WantReels) { ' (' + $Engine + ')' } else { '' }) + ' from their own GitHub pages,')
 Write-Log '    at the exact versions in setup\skills.lock.yaml, into .claude\skills\'
 Write-Log '  Add Claude Code plugins (superpowers' + $(if ($WantSites) { ', frontend-design' } else { '' }) + ') if Claude Code is installed'
+Write-Log '  Prepare the PDF builder (PyMuPDF, through uv)'
 Write-Log '  Create your keys file .env from .env.example (only if you do not have one)'
 Write-Log '  Run a health check and render one test picture'
 Write-Log ''
@@ -214,6 +215,8 @@ if ($WantSites) {
     Push-Location (Join-Path $Repo 'sites\template')
     try { [void](Invoke-Step 'Installing the website template packages' 'npm' @('ci', '--no-audit', '--no-fund') $NpmFix) } finally { Pop-Location }
 }
+# PDF product builder: uv fetches PyMuPDF once into its cache (products/_kit/pdfkit.py).
+[void](Invoke-Step 'Preparing the PDF builder (PyMuPDF)' 'uv' @('run', '--quiet', '--with', 'pymupdf>=1.24', 'python', '-c', 'import pymupdf') 'Check your internet connection and run the setup again. The PDF builder is optional; everything else works without it.' -AllowFail)
 
 # ---------------------------------------------------------------- .env
 
