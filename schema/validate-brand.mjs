@@ -39,6 +39,7 @@ function describe(err) {
     const known = Object.keys(err.parentSchema?.properties ?? {}).join(", ");
     return `${where} has a field called "${err.params.additionalProperty}" that Creator Kit does not know. Check the spelling and indentation (allowed here: ${known}).`;
   }
+  if (err.keyword === "propertyNames") return `${where} has a region called "${err.params.propertyName}": use a short code in capitals, like EU, US or BR.`;
   if (err.keyword === "maxItems") return `${where} has too many entries — keep it to ${err.params.limit} at most.`;
   if (err.keyword === "uniqueItems") return `${where} lists the same entry twice — remove the duplicate.`;
   if (hint) return `${where} must be ${hint}; you wrote ${shown(err.data)}.`;
@@ -102,10 +103,50 @@ export function checkBrand(yamlText, schema) {
   if (!compiled) compiled = new Ajv({ allErrors: true, verbose: true, strict: true }).compile(schema);
   if (!compiled(data)) {
     // One line per problem; ajv can report the same thing twice.
-    const lines = [...new Set((compiled.errors ?? []).map(describe))];
+    // A bad region code is reported twice (propertyNames + pattern); keep the clearer one.
+    const errs = (compiled.errors ?? []).filter((e) => !(e.keyword === "pattern" && e.propertyName));
+    const lines = [...new Set(errs.map(describe))];
     return { ok: false, errors: lines };
   }
 
-  const problems = contrastProblems(data.visual.colors);
-  return problems.length ? { ok: false, errors: problems } : { ok: true, brand: data };
+  const problems = [...contrastProblems(data.visual.colors), ...offerProblems(data.offer)];
+  return problems.length ? { ok: false, errors: problems } : { ok: true, ...migrateOffer(data) };
+}
+
+// Rules the schema can't say in plain words: a paid product needs a checkout and prices, keywords are unique.
+export function offerProblems(offer) {
+  const products = offer?.products ?? [];
+  const problems = products.flatMap((p, i) => {
+    if (p.type !== "paid") return [];
+    const where = `offer.products[${i}] (${p.name})`;
+    return [
+      ...(p.checkout ? [] : [`${where} is paid but has no checkout. Add checkout: with provider and url (the page where people pay).`]),
+      ...(p.prices && Object.keys(p.prices).length ? [] : [`${where} is paid but has no prices. Add prices: with one price per region, like EU: "29 EUR". See docs/selling.md.`]),
+    ];
+  });
+  const seen = new Map();
+  products.forEach((p, i) => {
+    if (!p.keyword) return;
+    if (seen.has(p.keyword)) problems.push(`offer.products[${i}] uses the DM keyword ${p.keyword}, which offer.products[${seen.get(p.keyword)}] already uses. Give each product its own keyword.`);
+    else seen.set(p.keyword, i);
+  });
+  return problems;
+}
+
+// v2.1 moved site.offer and site.lead_magnet under `offer`. The old keys are
+// still read for one version: copied into `offer` here, with a warning.
+function migrateOffer(data) {
+  const site = data.site ?? {};
+  const warnings = [];
+  const offer = { ...(data.offer ?? {}) };
+  if (site.offer !== undefined) {
+    warnings.push("site.offer moved to offer.summary in v2.1. It still works for now; move it before v2.2.");
+    offer.summary ??= site.offer;
+  }
+  if (site.lead_magnet !== undefined) {
+    warnings.push("site.lead_magnet moved to offer.products (type: lead_magnet) in v2.1. It still works for now; move it before v2.2.");
+    const products = offer.products ?? [];
+    if (!products.some((p) => p.type === "lead_magnet")) offer.products = [...products, { name: site.lead_magnet, type: "lead_magnet", pitch: site.lead_magnet }];
+  }
+  return { brand: warnings.length ? { ...data, offer } : data, warnings };
 }

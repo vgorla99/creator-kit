@@ -91,10 +91,31 @@ Goes to `motion.locked_terms`, `motion.rejected_terms`, `motion.music`. Not sure
 |---|---|---|
 | Domain (no https) | | kilnhour.example |
 | Pages | | home, about, workshops, free guide |
-| What you sell or offer | | small online hand-building workshops, 6 people per group |
-| Free thing for an email address | | free PDF: the 10 tools you already have in your kitchen |
 
 Goes to `site`. More in [sites-launch.md](sites-launch.md).
+
+## 9. What you sell
+
+| Question | Your answer | Example |
+|---|---|---|
+| What you sell or offer, in one line | | small online hand-building workshops, 6 people per group |
+| Free guide people get for a comment or an email | | 10 tools you already have in your kitchen |
+| One word they comment to get it | | TOOLS |
+| Where they get it (link) | | https://kilnhour.example/free-guide |
+
+Goes to `offer`. Paid products also need prices per region: see [selling.md](selling.md).
+
+## 10. Public contact (only what you want Google to show)
+
+| Question | Your answer | Example |
+|---|---|---|
+| Business name, written the same everywhere | | Kiln Hour |
+| Public email | | hello@kilnhour.example |
+| Phone, with country code | | (skip if you don't want calls) |
+| City and country | | Lisbon, PT |
+| Opening hours | | Th 18:00-21:00 |
+
+Goes to `contact`. Used by your website's structured data and the [get-found checklist](get-found.md).
 
 ## Never in the brand file
 

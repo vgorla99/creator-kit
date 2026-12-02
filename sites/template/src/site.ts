@@ -28,6 +28,12 @@ export const socialLinks: [string, string][] = Object.entries(brand.socials ?? {
   (e): e is [string, string] => typeof e[1] === "string" && !e[1].includes(domain),
 );
 
+/** One line on what the creator sells (brand.yaml offer.summary). */
+export const offerSummary: string | undefined = brand.offer?.summary;
+const leadProduct = brand.offer?.products?.find((p) => p.type === "lead_magnet");
+/** The free guide's one-line pitch, if the brand has one. */
+export const leadMagnet: string | undefined = leadProduct ? (leadProduct.pitch ?? leadProduct.name) : undefined;
+
 export const routes: Route[] = [
   { path: "/", kind: "home", title: home.title, description: home.description },
   { path: "/about/", kind: "about", title: about.title, description: about.description, nav: "About" },
@@ -154,8 +160,8 @@ export function schemaFor(route: Route): JsonLd {
 /** llms.txt: a plain map of the site for AI assistants (https://llmstxt.org). */
 export function llmsTxt(): string {
   const lines = [`# ${siteName}`, "", `> ${home.description}`, ""];
-  if (brand.site?.offer) lines.push(`Offer: ${brand.site.offer}.`);
-  if (brand.site?.lead_magnet) lines.push(`Free: ${brand.site.lead_magnet}.`);
+  if (offerSummary) lines.push(`Offer: ${offerSummary}.`);
+  if (leadMagnet) lines.push(`Free: ${leadMagnet}.`);
   if (brand.brand.location) lines.push(`Based in ${brand.brand.location}.`);
   lines.push("", "## Pages", "");
   for (const r of routes) lines.push(`- [${r.kind === "home" ? siteName : r.title}](${absolute(r.path)}): ${r.description}`);

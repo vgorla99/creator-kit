@@ -157,14 +157,79 @@
       }
     },
     "site": {
-      "description": "a section for your website: domain, pages, offer, lead_magnet",
+      "description": "a section for your website: domain and pages",
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "domain": { "description": "a domain without https://, like kilnhour.example", "type": "string", "pattern": "^([a-z0-9-]+\\.)+[a-z]{2,}$" },
         "pages": { "description": "a list of page names, like home, about, workshops", "type": "array", "items": { "description": "a short page name", "type": "string", "minLength": 1 } },
-        "offer": { "description": "one line on what you sell or offer", "type": "string", "minLength": 1 },
-        "lead_magnet": { "description": "one line on the free thing people get for their email", "type": "string", "minLength": 1 }
+        "offer": { "description": "old place for offer.summary (still read in v2.1, move it to offer.summary)", "type": "string", "minLength": 1 },
+        "lead_magnet": { "description": "old place for your free guide (still read in v2.1, move it to offer.products as a lead_magnet)", "type": "string", "minLength": 1 }
+      }
+    },
+    "offer": {
+      "description": "a section with what you sell: a one-line summary and a list of products",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "description": "one line on what you sell or offer, like \"small online hand-building workshops, 6 people per group\"", "type": "string", "minLength": 1 },
+        "products": {
+          "description": "a list of products, each with a name and a type",
+          "type": "array",
+          "items": {
+            "description": "a product with at least a name and a type",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type"],
+            "properties": {
+              "name": { "description": "the product's name, like \"10 tools you already have in your kitchen\"", "type": "string", "minLength": 1 },
+              "slug": { "description": "a short folder name in lower case with dashes, like kitchen-tools (the PDF lives in products/<slug>/)", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+              "type": { "description": "one of lead_magnet (free, for an email or a follow) or paid", "enum": ["lead_magnet", "paid"] },
+              "pitch": { "description": "one line that sells it, like \"free PDF: the 10 tools you already have in your kitchen\"", "type": "string", "minLength": 1 },
+              "keyword": { "description": "one word people comment to get it by DM, in capitals, like TOOLS", "type": "string", "pattern": "^[A-Z0-9]{2,20}$" },
+              "checkout": {
+                "description": "a section with where people get it: provider and url",
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["url"],
+                "properties": {
+                  "provider": { "description": "one of systeme, gumroad, hotmart, stripe or other", "enum": ["systeme", "gumroad", "hotmart", "stripe", "other"] },
+                  "url": { "description": "a full link starting with https://, like https://kilnhour.example/free-guide", "type": "string", "pattern": "^https://\\S+$" }
+                }
+              },
+              "prices": {
+                "description": "a section with one price per region, like EU: \"29 EUR\" or BR: \"97 BRL\"",
+                "type": "object",
+                "propertyNames": { "pattern": "^[A-Z]{2,6}$" },
+                "additionalProperties": { "description": "an amount and a currency code, like \"29 EUR\" or \"97 BRL\"", "type": "string", "pattern": "^\\d+(\\.\\d{1,2})? [A-Z]{3}$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "contact": {
+      "description": "a section with your public business details for Google and your site: name, email, phone, address, hours. Leave it out if you have no public contact",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "description": "the business name exactly as it should appear everywhere, like Kiln Hour", "type": "string", "minLength": 1 },
+        "email": { "description": "a public email address, like hello@kilnhour.example", "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$" },
+        "phone": { "description": "a phone number with the country code, like +351 21 000 0000", "type": "string", "pattern": "^\\+[0-9 ()-]{6,20}$" },
+        "address": {
+          "description": "a section with your public address: street, city, region, postcode, country (leave street out if you work from home)",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "street": { "description": "street and number", "type": "string", "minLength": 1 },
+            "city": { "description": "a city, like Lisbon", "type": "string", "minLength": 1 },
+            "region": { "description": "a region or state", "type": "string", "minLength": 1 },
+            "postcode": { "description": "a postcode", "type": "string", "minLength": 1 },
+            "country": { "description": "a two-letter country code, like PT or BR", "type": "string", "pattern": "^[A-Z]{2}$" }
+          }
+        },
+        "service_area": { "description": "one line on where you serve people if you go to them, like \"Lisbon and Setúbal\"", "type": "string", "minLength": 1 },
+        "hours": { "description": "a list of opening hours like \"Mo-Fr 09:00-17:00\" or \"Th 18:00-21:00\"", "type": "array", "items": { "description": "days (Mo Tu We Th Fr Sa Su, joined with - or ,) then a space and a time range, like \"Mo-Fr 09:00-17:00\"", "type": "string", "pattern": "^(Mo|Tu|We|Th|Fr|Sa|Su)([-,](Mo|Tu|We|Th|Fr|Sa|Su))* \\d{2}:\\d{2}-\\d{2}:\\d{2}$" } }
       }
     }
   }

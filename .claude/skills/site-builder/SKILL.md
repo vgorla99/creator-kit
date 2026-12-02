@@ -9,7 +9,7 @@ You are building a fast, findable website for a non-developer. They can follow s
 
 ## What exists already
 
-- `brand/brand.yaml`: name, colours, fonts, socials, and the `site` block (`domain`, `pages`, `offer`, `lead_magnet`). The site reads it at build time; colours and fonts need no code changes.
+- `brand/brand.yaml`: name, colours, fonts, socials, the `site` block (`domain`, `pages`), the `offer` block (`summary`, the `lead_magnet` product's `pitch`) and `contact`. The site reads it at build time; colours and fonts need no code changes.
 - `sites/template/`: the site.
   - `src/content.ts`: **every word a visitor reads** that is not a brand fact. Most builds only change this file.
   - `src/site.ts`: the page list (`routes`), titles and descriptions for search results, and the JSON-LD for each page.

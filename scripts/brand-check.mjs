@@ -27,5 +27,7 @@ if (!result.ok) {
   process.exit(1);
 }
 
-const { brand, motion } = result.brand;
-console.log(`✔ ${shown} is valid: ${brand.name} (${brand.handle}), engine ${motion?.engine ?? "not chosen yet"}, colours pass contrast.`);
+const { brand, motion, offer } = result.brand;
+for (const line of result.warnings) console.warn(`⚠ ${line}`);
+const products = offer?.products ?? [];
+console.log(`✔ ${shown} is valid: ${brand.name} (${brand.handle}), engine ${motion?.engine ?? "not chosen yet"}, colours pass contrast${products.length ? `, ${products.length === 1 ? "1 product" : `${products.length} products`}` : ""}.`);

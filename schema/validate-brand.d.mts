@@ -47,11 +47,38 @@ export interface BrandFile {
     trial_reels?: boolean;
   };
   posting?: { provider?: "postiz-self" | "postiz-cloud" | "native"; timezone?: string };
+  /** @deprecated offer and lead_magnet moved to `offer` in v2.1; checkBrand copies them over. */
   site?: { domain?: string; pages?: string[]; offer?: string; lead_magnet?: string };
+  offer?: { summary?: string; products?: Product[] };
+  contact?: Contact;
 }
 
-export type BrandCheck = { ok: true; brand: BrandFile } | { ok: false; errors: string[] };
+export type ProductType = "lead_magnet" | "paid";
+export type CheckoutProvider = "systeme" | "gumroad" | "hotmart" | "stripe" | "other";
+
+export interface Product {
+  name: string;
+  slug?: string;
+  type: ProductType;
+  pitch?: string;
+  keyword?: string;
+  checkout?: { provider?: CheckoutProvider; url: string };
+  /** Region code -> "29 EUR". */
+  prices?: Record<string, string>;
+}
+
+export interface Contact {
+  name?: string;
+  email?: string;
+  phone?: string;
+  address?: { street?: string; city?: string; region?: string; postcode?: string; country?: string };
+  service_area?: string;
+  hours?: string[];
+}
+
+export type BrandCheck = { ok: true; brand: BrandFile; warnings: string[] } | { ok: false; errors: string[] };
 
 export function checkBrand(yamlText: string, schema: object): BrandCheck;
 export function contrast(a: string, b: string): number;
 export function contrastProblems(colors: Record<ColorRole, string>): string[];
+export function offerProblems(offer: BrandFile["offer"]): string[];

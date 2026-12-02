@@ -45,8 +45,11 @@ The output is two files:
     > **postiz-cloud** (paid app): Postiz hosted for you; same scheduling, no server to run.
 
     → `posting.provider`. If unsure, pick `native`; it can change later.
+15. **Offer** — "In one line, what do you sell or want to sell? It's fine to say nothing yet." (e.g. *small online hand-building workshops, 6 people per group*) → `offer.summary`
+16. **Free guide** — "Do you have, or want, a free guide people get for commenting a word or leaving their email? Give it a name and one word they'd comment." (e.g. *10 tools you already have in your kitchen*, keyword *TOOLS*) → one `offer.products` entry with `type: lead_magnet`, `name`, `pitch`, `keyword` (capitals), and a `slug` made from the name. Paid products: add them only if they bring one up, and then they need `checkout` and `prices` (see `docs/selling.md`).
+17. **Public contact** — "Should Google and your website show a business name, email, city or opening hours? Skip anything you want to keep private." (e.g. *Kiln Hour, hello@kilnhour.example, Lisbon, Thursdays 18:00–21:00*) → `contact` (`name`, `email`, `phone`, `address.city` + `address.country` as a two-letter code, `service_area`, `hours` like `"Th 18:00-21:00"`). Never put a home street address in unless they say it is a public place.
 
-Optional extras, only if the conversation makes them natural: series names, hook types, end-card line and button, website domain/offer/lead magnet, motion words they love or hate.
+Optional extras, only if the conversation makes them natural: series names, hook types, end-card line and button, website domain, motion words they love or hate.
 
 ## Write, check, read back
 

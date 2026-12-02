@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { brand } from "virtual:brand";
+import { leadMagnet } from "../site";
 import { LeadForm } from "./LeadForm";
 
 const STORAGE_KEY = "lead-popup-seen";
@@ -29,7 +29,7 @@ function remember(): void {
  */
 export function LeadPopup() {
   const ref = useRef<HTMLDialogElement>(null);
-  const magnet = brand.site?.lead_magnet;
+  const magnet = leadMagnet;
 
   useEffect(() => {
     const dialog = ref.current;

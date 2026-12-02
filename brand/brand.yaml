@@ -92,5 +92,36 @@ posting:
 site:
   domain: kilnhour.example
   pages: [home, about, workshops, free guide]
-  offer: small online hand-building workshops, 6 people per group
-  lead_magnet: "free PDF: the 10 tools you already have in your kitchen"
+
+# What you sell. The DM replies, the PDF builder, the site and the selling
+# guide all read this. Start with one free guide (a lead magnet); add a paid
+# product when you have one. See docs/selling.md.
+offer:
+  summary: small online hand-building workshops, 6 people per group
+  products:
+    - name: 10 tools you already have in your kitchen
+      slug: kitchen-tools
+      type: lead_magnet
+      pitch: "free PDF: the 10 tools you already have in your kitchen"
+      keyword: TOOLS
+      checkout:
+        provider: systeme
+        url: https://kilnhour.example/free-guide
+    # A paid product also needs prices, one per region (docs/selling.md):
+    # - name: Six clay nights
+    #   type: paid
+    #   keyword: CLAY
+    #   checkout: { provider: gumroad, url: https://kilnhour.example/clay-nights }
+    #   prices: { EU: "49 EUR", US: "49 USD", BR: "149 BRL" }
+
+# Public business details for Google Business Profile and the site's
+# structured data. All optional: leave out what you don't want public.
+contact:
+  name: Kiln Hour
+  email: hello@kilnhour.example
+  address:
+    city: Lisbon
+    country: PT
+  service_area: Lisbon and online
+  hours:
+    - "Th 18:00-21:00"

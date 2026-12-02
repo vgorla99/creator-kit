@@ -1,8 +1,9 @@
 /// <reference types="vite/client" />
 
+// A relative `import type` inside `declare module` is not allowed and silently
+// made `brand` an `any`; an import() type keeps it checked.
 declare module "virtual:brand" {
-  import type { BrandFile } from "../../../schema/validate-brand.mjs";
-  export const brand: BrandFile;
+  export const brand: import("../../../schema/validate-brand.mjs").BrandFile;
 }
 
 interface ImportMetaEnv {

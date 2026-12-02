@@ -13,17 +13,24 @@ This guide covers the steps you do yourself: build, put the site online, connect
 - A Google account, for Search Console.
 - Optional: a domain name. You can buy one at Cloudflare (Dashboard → **Domain Registration** → **Register Domains**) or anywhere else.
 
-## 1. Fill in the site block of your brand file
+## 1. Fill in the site and offer blocks of your brand file
 
-Open `brand/brand.yaml` and check the `site:` section:
+Open `brand/brand.yaml` and check the `site:` and `offer:` sections:
 
 ```yaml
 site:
   domain: yourdomain.com          # no https://, no www
   pages: [home, about, workshops, free guide]
-  offer: small online workshops, 6 people per group
-  lead_magnet: "free PDF: the 10 tools you already have in your kitchen"
+
+offer:
+  summary: small online workshops, 6 people per group
+  products:
+    - name: 10 tools you already have in your kitchen
+      type: lead_magnet
+      pitch: "free PDF: the 10 tools you already have in your kitchen"
 ```
+
+The site shows `offer.summary` under your name and the free guide's `pitch` on the sign-up form. Before v2.1 these were `site.offer` and `site.lead_magnet`. Those still work for now, and `npm run brand:check` warns you to move them.
 
 No domain yet? Leave the example for now and come back to it in step 4. Your sitemap and share links use this domain, so the site has to be built again once you set the real one.
 
