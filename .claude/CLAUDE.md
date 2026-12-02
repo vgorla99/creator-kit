@@ -15,7 +15,7 @@ The person you are helping is a creator, usually not a developer. They can insta
 | make a reel, start to finish | `reel-pipeline` (it calls the others) |
 | write a motion brief before building | `motion-brief` + `motion-vocabulary` |
 | find B-roll (own footage, Wikimedia, Pexels, Pixabay), licences logged | `broll-scout` |
-| comment a keyword → DM with the free guide (ManyChat), saved replies | `dm-autoreplies` |
+| comment a keyword → DM with the free guide (CreatorFlow), saved replies | `dm-autoreplies` |
 | schedule or post, pull numbers | `post-video` |
 | plan next month from the numbers | `content-calendar-from-analytics` |
 | research a niche for a site | `niche-research` |

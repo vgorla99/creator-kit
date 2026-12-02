@@ -34,9 +34,9 @@ Oh no, sorry! How long did it dry, and was it near a window or a heater? Most cr
 ---
 
 ## Check in  [/check]
-When: two or three days after sending the guide
+When: the day after sending the guide, within 24 hours of their tap
 
-Hi, did you get to try any of the kitchen tools? Which one surprised you? No pressure if you haven't had a clay night yet.
+Hi, did you open the kitchen tools list? Which one are you trying first? No pressure if you haven't had a clay night yet.
 
 ---
 
