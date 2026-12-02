@@ -123,7 +123,7 @@ If you changed the domain in `brand.yaml` in step 1, make sure you built and upl
 
 **You should see** the status **Success** next to the sitemap, sometimes after a day. Google then starts reading your pages. Search data appears after a few days.
 
-**Optional, five minutes:** in [Bing Webmaster Tools](https://www.bing.com/webmasters), choose **Import from Google Search Console**. Bing's index feeds several AI assistants, so this is worth doing.
+**Next:** Bing, Google Business Profile, Apple Maps and AI search are in [Get found](get-found.md). Run `npm run get-found` for a checklist filled in with your details.
 
 ## 7. Launch checklist
 
@@ -133,6 +133,7 @@ If you changed the domain in `brand.yaml` in step 1, make sure you built and upl
 - [ ] The site opens at `https://yourdomain.com` and at `https://www.yourdomain.com`
 - [ ] Search Console is verified and the sitemap shows **Success**
 - [ ] Pasting your link in a chat app shows a preview card with your title and image
+- [ ] `npm run get-found` checklist done ([get-found.md](get-found.md))
 
 ## Every month
 

@@ -74,8 +74,10 @@ Walk them through `docs/sites-launch.md`, one section at a time, and tick these 
 - [ ] Deployed to Cloudflare Pages; the `pages.dev` link works
 - [ ] Domain connected; `https://` works with and without `www`
 - [ ] Search Console verified; `sitemap.xml` submitted
-- [ ] Optional: Bing Webmaster Tools imported from Search Console (Bing feeds several AI assistants)
+- [ ] Optional: Bing Webmaster Tools imported from Search Console
 - [ ] Share link tested (the preview card shows title, text and image)
+
+Then run `npm run get-found` (from the repo root) and show them its output: the same name and details for every listing, Bing, Rich Results Test, Google Business Profile and Apple Business Connect only if `contact` has an address or service area, profile links and AI search. Walk it with `docs/get-found.md`. If `contact` is missing and they meet people in person, suggest `/brand-intake` to add it; the site's LocalBusiness data comes from it.
 
 ## 5. Monthly loop (Search Console)
 

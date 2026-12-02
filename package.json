@@ -14,6 +14,7 @@
   "scripts": {
     "doctor": "node setup/doctor.mjs",
     "brand:check": "node scripts/brand-check.mjs",
+    "get-found": "node scripts/get-found.mjs",
     "start": "npm run start -w reels/studio-remotion",
     "starter": "npm run reel -w reels/studio-remotion -- Starter",
     "new": "npm run new -w reels/studio-remotion --",
