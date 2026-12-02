@@ -62,6 +62,8 @@ Steps:
 
 On Windows, if a caption with line breaks gets cut, write it to a file and use `postiz posts:create --json post.json`.
 
+**Carousels and the hourly limit.** A carousel is one `postiz upload` per slide, then one `posts:create` with every uploaded path as media. Postiz limits its public API per hour with `API_LIMIT`. In current Postiz only creating posts (and public comments) counts, so a 10-slide carousel uses 1 of the limit; older versions also counted each upload, so the same carousel used 11. If you get a 429 "ThrottlerException", stop, tell the creator, and point self-hosters to `docs/postiz-self-host.md` (section 15) to raise `API_LIMIT`. Postiz Cloud has a fixed limit.
+
 ## 5. After scheduling
 
 - Tell the creator: platform, time (their time zone) and the post ID or where to see it.
