@@ -112,7 +112,7 @@ offer:
     #   type: paid
     #   keyword: CLAY
     #   checkout: { provider: gumroad, url: https://kilnhour.example/clay-nights }
-    #   prices: { EU: "49 EUR", US: "49 USD", BR: "149 BRL" }
+    #   prices: { US: "49 USD", EU: "35 EUR", UK: "35 GBP", BR: "127 BRL" }
 
 # Public business details for Google Business Profile and the site's
 # structured data. All optional: leave out what you don't want public.
