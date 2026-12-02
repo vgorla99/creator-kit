@@ -30,6 +30,7 @@
 | [Native schedulers](posting-native.md) | free: Meta Business Suite, TikTok, YouTube Studio |
 | [Postiz self-hosted](postiz-self-host.md) | one calendar on your own small server |
 | [Postiz Cloud](postiz-cloud.md) | one calendar, nothing to maintain |
+| [Comment to DM](dm-automation.md) | a keyword comment gets your free guide by DM (CreatorFlow), saved replies |
 | [Analytics](analytics.md) | your numbers file, the dashboard, planning next month |
 | [Dashboard](../reels/dashboard/README.md) | the local review and planning page |
 
@@ -39,6 +40,14 @@
 |---|---|
 | [Launching your website](sites-launch.md) | build, Cloudflare Pages, domain, Search Console |
 | [Search Console](search-console.md) | the monthly check that turns real questions into answers |
+| [Get found](get-found.md) | Bing, Google Business Profile, Apple Maps, AI search, structured data |
+
+## Selling
+
+| Guide | What it covers |
+|---|---|
+| [PDF guides](product-builder.md) | turning your method into a branded PDF, free or paid |
+| [Selling](selling.md) | picking a checkout, prices per region |
 
 ## Everything else
 

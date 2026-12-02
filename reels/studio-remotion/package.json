@@ -1,6 +1,6 @@
 {
   "name": "@creator-kit/studio-remotion",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Creator Kit reel studio (Remotion): footage engine, monthly plans, carousels, a starter reel. Reads ../../brand/brand.yaml.",
   "license": "MIT",

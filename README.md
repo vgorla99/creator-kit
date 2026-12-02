@@ -42,6 +42,9 @@
 - **B-roll.** `/broll-scout` searches your own footage, Wikimedia Commons, Pexels and Pixabay, and logs the source and licence of every clip.
 - **A local dashboard.** Review every reel from draft to live, edit captions, see your month and which hooks win.
 - **A website.** React + Vite + Tailwind, SEO built in, free hosting on Cloudflare Pages.
+- **Comment to DM.** `/dm-autoreplies` sets up CreatorFlow (free for 500 DMs a month) so a comment with your keyword gets your free guide in the DMs, plus a page of saved replies.
+- **A branded PDF guide.** `/product-builder` turns your method into a short PDF, free or paid, with every fact sourced.
+- **Selling and getting found.** A checkout comparison, prices per region from World Bank data, and a launch checklist for Google, Bing, maps and AI search.
 - **Claude Code does the work** and stops at the gates that need you: the plan, the stills, and anything public. Nothing is ever posted without your yes.
 
 **Who it's for:** creators and small businesses who post short videos and want a consistent look, without being developers. If you can download a file and paste a line into a terminal, you can use it. All the examples use an invented brand, **Kiln Hour** (hand-built pottery at home), until you make it yours.
@@ -230,8 +233,9 @@ Everything in the kit is free. Some services are optional and paid; the free pat
 | [Brand kit template](docs/brand-kit-template.md) | [Playbook](docs/playbook.md) | [Native schedulers](docs/posting-native.md) | [Launching your website](docs/sites-launch.md) | [Privacy and keys](docs/privacy.md) |
 | [Pick your engine](docs/engines.md) | [The standard](docs/the-standard.md) | [Postiz self-hosted](docs/postiz-self-host.md) | [Search Console](docs/search-console.md) | [Contributing](docs/CONTRIBUTING.md) |
 | [The reel pipeline](docs/pipeline.md) | [Reels with Remotion](docs/reels-remotion.md) | [Postiz Cloud](docs/postiz-cloud.md) | | [Credits](CREDITS.md) |
-| [Troubleshooting](docs/troubleshooting.md) | [Platforms](docs/platforms.md) · [Sounds](docs/sounds.md) | [Analytics](docs/analytics.md) | | |
-| | [Style Lab](docs/style-lab.md) | | | |
+| [Troubleshooting](docs/troubleshooting.md) | [Platforms](docs/platforms.md) · [Sounds](docs/sounds.md) | [Analytics](docs/analytics.md) | [Get found](docs/get-found.md) | |
+| | [Style Lab](docs/style-lab.md) | [Comment to DM](docs/dm-automation.md) | | |
+| | | [PDF guides](docs/product-builder.md) · [Selling](docs/selling.md) | | |
 
 All guides in one list: [docs/README.md](docs/README.md).
 
@@ -247,6 +251,7 @@ All guides in one list: [docs/README.md](docs/README.md).
 | `reels/content/` | what you post: ideas, ready, live, metrics, and month plans (`example/` renders on a fresh copy) |
 | `reels/sounds/` | how to get and index sound effects (the packs stay on your computer) |
 | `reels/style/` | your Style Lab rounds (stay on your computer) |
+| `products/` | PDF guides: one folder per guide, and the shared builder in `_kit/` |
 | `sites/template/` | the website template: React + Vite + Tailwind, SEO scripts |
 | `setup/` | the one-command setup, `doctor`, and the list of skills it installs (`skills.lock.yaml`) |
 | `.claude/` | how Claude works here (`CLAUDE.md`), safe permissions, and the kit's own skills |
@@ -265,6 +270,7 @@ All guides in one list: [docs/README.md](docs/README.md).
 - [x] Guides for every part
 - [ ] Postiz self-host guide tested end to end on a fresh server
 - [x] v2.0.0 release ([what changed](CHANGELOG.md))
+- [x] v2.1.0: offer and contact in `brand.yaml`, comment-to-DM, PDF guides, selling and get-found guides, five carousel layouts
 
 ## Principles
 
