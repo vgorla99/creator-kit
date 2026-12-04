@@ -1,6 +1,8 @@
 // Carousels (4:5, 1080x1350) from the plan. One composition per carousel;
 // frame N is slide N, so each slide renders as a still. Slide text is
-// "HEAD | sub": slide 1 is the cover, the last slide is the call to action.
+// "HEAD | sub". A slide is either that text (slide 1 is the cover, the last
+// is the call to action, the rest are numbered list slides) or
+// { "layout": "cover" | "list" | "myth-fact" | "stat" | "cta", "text": "HEAD | sub" }.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
@@ -16,11 +18,23 @@ const PAD = 90;
 // Last-slide button: brand.yaml visual.end_card.button, else "LINK IN BIO".
 const CTA_BUTTON = (BRAND_FILE.visual.end_card?.button ?? "LINK IN BIO").toUpperCase();
 
+export const LAYOUTS = ["cover", "list", "myth-fact", "stat", "cta"] as const;
+export type SlideLayout = (typeof LAYOUTS)[number];
+export type PlanSlide = string | { layout?: SlideLayout; text: string };
+
 export interface PlanCarousel {
   id: string;
   slug: string;
-  slides: readonly string[];
+  slides: readonly PlanSlide[];
 }
+
+/** The slide's layout: the one it names, else by position (first cover, last cta, list between). */
+export function slideLayout(slide: PlanSlide, n: number, total: number): SlideLayout {
+  if (typeof slide !== "string" && slide.layout) return slide.layout;
+  return n === 0 ? "cover" : n === total - 1 ? "cta" : "list";
+}
+
+export const slideText = (slide: PlanSlide): string => (typeof slide === "string" ? slide : slide.text);
 
 const split = (s: string): [string, string] => {
   const [head, ...rest] = s.split(" | ");
@@ -82,6 +96,29 @@ const Body: React.FC<{ n: number; head: string; sub: string }> = ({ n, head, sub
   </div>
 );
 
+const Label: React.FC<{ children: React.ReactNode; color: string }> = ({ children, color }) => (
+  <div style={{ fontFamily: FONT.mono, fontWeight: 700, fontSize: 30, letterSpacing: "0.16em", color, marginBottom: 20 }}>{children}</div>
+);
+
+// Myth crossed out on top, the fact below it in the highlight colour.
+const MythFact: React.FC<{ head: string; sub: string }> = ({ head, sub }) => (
+  <div style={{ position: "absolute", left: PAD, right: PAD, top: 250 }}>
+    <Label color={C.secondary}>MYTH</Label>
+    <div style={{ fontWeight: 700, fontSize: 68, lineHeight: 1.12, opacity: 0.6, textDecoration: "line-through", textDecorationColor: C.secondary, textDecorationThickness: 6 }}>{head}</div>
+    <div style={{ height: 4, width: 120, background: C.primary, margin: "64px 0" }} />
+    <Label color={C.primary}>FACT</Label>
+    <div style={{ fontWeight: 700, fontSize: 76, lineHeight: 1.1, color: C.primary }}>{sub}</div>
+  </div>
+);
+
+// One big number, then what it means.
+const Stat: React.FC<{ head: string; sub: string }> = ({ head, sub }) => (
+  <div style={{ position: "absolute", left: PAD, right: PAD, top: 300 }}>
+    <div style={{ fontWeight: 700, fontSize: 280, lineHeight: 0.95, letterSpacing: "-0.04em", color: C.primary, textShadow: `0 0 80px ${C.primary}55` }}>{head}</div>
+    {sub ? <div style={{ marginTop: 48, fontWeight: 500, fontSize: 60, lineHeight: 1.22, maxWidth: 860 }}>{sub}</div> : null}
+  </div>
+);
+
 const Outro: React.FC<{ head: string; sub: string }> = ({ head, sub }) => (
   <div style={{ position: "absolute", left: PAD, right: PAD, top: 380, textAlign: "center" }}>
     <div style={{ fontWeight: 700, fontSize: 88, lineHeight: 1.08 }}>{head}</div>
@@ -117,12 +154,29 @@ export interface CarouselEntry {
 export function carouselEntry(month: string, c: PlanCarousel): CarouselEntry {
   if (c.slides.length < 2 || c.slides.length > 10) throw new Error(`${month} ${c.id}: 2–10 slides (Instagram API limit)`);
   const total = c.slides.length;
+  c.slides.forEach((s, i) => {
+    const layout = slideLayout(s, i, total);
+    // plan.json is cast, not typed: catch a misspelt layout here instead of rendering the wrong slide.
+    if (!(LAYOUTS as readonly string[]).includes(layout)) throw new Error(`${month} ${c.id} slide ${i + 1}: layout "${layout}" is not one of ${LAYOUTS.join(", ")}`);
+  });
   const Carousel: React.FC = () => {
     const n = Math.min(useCurrentFrame(), total - 1);
-    const [head, sub] = split(c.slides[n]);
+    const slide = c.slides[n];
+    const [head, sub] = split(slideText(slide));
+    const layout = slideLayout(slide, n, total);
     return (
       <Frame n={n} total={total}>
-        {n === 0 ? <Cover head={head} sub={sub} /> : n === total - 1 ? <Outro head={head} sub={sub} /> : <Body n={n} head={head} sub={sub} />}
+        {layout === "cover" ? (
+          <Cover head={head} sub={sub} />
+        ) : layout === "cta" ? (
+          <Outro head={head} sub={sub} />
+        ) : layout === "myth-fact" ? (
+          <MythFact head={head} sub={sub} />
+        ) : layout === "stat" ? (
+          <Stat head={head} sub={sub} />
+        ) : (
+          <Body n={n} head={head} sub={sub} />
+        )}
       </Frame>
     );
   };

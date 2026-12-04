@@ -79,7 +79,7 @@ function toSpec(plan: PlanFile, v: PlanVideo, vo: VoMap): FootageSpec | null {
       block: i === 0 ? undefined : b.block,
     });
   }
-  // Footage videos need `ctaShot` (a real photo, not AI: scheduled posts can't carry TikTok's AI label via Publora).
+  // Footage videos need `ctaShot` (a real photo, not AI: scheduled posts may not carry TikTok's AI label).
   const ctaShot = v.line === "motion" ? ({ kind: "stage", tone: "dark" } as const) : footageShot(v.ctaShot);
   if (!ctaShot) return null; // CTA clip not picked yet
   const cta: Cta = { shot: ctaShot, frames: FRAMES.cta, button: plan.defaults.cta.button, sub: plan.defaults.cta.sub, note: plan.defaults.cta.note };

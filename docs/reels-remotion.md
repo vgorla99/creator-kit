@@ -50,7 +50,7 @@ reels/
    ├─ src/footage/            footage engine: clips or brand stages, overlays, blocks, captions
    ├─ src/plan/               month plan → reels and 4:5 carousels
    ├─ src/reels/_starter/     the starter reel that `npm run new` copies
-   ├─ scripts/                produce, doc, broll, library, vo, publora, reel, new
+   ├─ scripts/                produce, doc, broll, library, vo, reel, new
    ├─ public/                 audio and clips you add (git-ignored)
    └─ out/                    your renders (git-ignored)
 ```
@@ -112,6 +112,8 @@ A month is a folder in `reels/content/` with a `plan.json` (what to make) and a 
   "carousels": [{ "id": "C01", "slug": "demo", "date": "2026-03-02", "slides": ["Head | sub", "Head | sub"] }]   // 2–10 slides
 }
 ```
+
+Each slide is `"Head | sub"` or `{ "layout": "...", "text": "Head | sub" }`. The five layouts are `cover`, `list`, `myth-fact` (head is the myth, crossed out; sub is the fact), `stat` (head is a big number) and `cta`. Plain strings get `cover` first, `cta` last and `list` in between. The example carousel uses each layout once.
 
 The example plan also shows `caption`, `hashtags`, `firstComment`, `igCaption` and `replies`, which go into each post's `post.txt`.
 

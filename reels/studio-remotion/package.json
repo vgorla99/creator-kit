@@ -1,6 +1,6 @@
 {
   "name": "@creator-kit/studio-remotion",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Creator Kit reel studio (Remotion): footage engine, monthly plans, carousels, a starter reel. Reads ../../brand/brand.yaml.",
   "license": "MIT",
@@ -17,7 +17,6 @@
     "vo": "node scripts/vo.mjs",
     "doc": "node scripts/content-doc.mjs",
     "produce": "node scripts/produce.mjs",
-    "publora": "node scripts/publora.mjs",
     "check:captions": "node scripts/check-captions.mjs",
     "broll": "node scripts/broll.mjs",
     "check:stock": "node scripts/check-stock.mjs",

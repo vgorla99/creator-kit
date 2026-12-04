@@ -28,6 +28,12 @@ export const socialLinks: [string, string][] = Object.entries(brand.socials ?? {
   (e): e is [string, string] => typeof e[1] === "string" && !e[1].includes(domain),
 );
 
+/** One line on what the creator sells (brand.yaml offer.summary). */
+export const offerSummary: string | undefined = brand.offer?.summary;
+const leadProduct = brand.offer?.products?.find((p) => p.type === "lead_magnet");
+/** The free guide's one-line pitch, if the brand has one. */
+export const leadMagnet: string | undefined = leadProduct ? (leadProduct.pitch ?? leadProduct.name) : undefined;
+
 export const routes: Route[] = [
   { path: "/", kind: "home", title: home.title, description: home.description },
   { path: "/about/", kind: "about", title: about.title, description: about.description, nav: "About" },
@@ -94,6 +100,39 @@ function organization(): JsonLd {
   return org;
 }
 
+const contactId = `${siteUrl}/#contact`;
+
+/**
+ * LocalBusiness when brand.yaml `contact` has a place (address or service area),
+ * Person when it only has a name, email or phone. Null when `contact` is empty,
+ * so a creator without public details gets no contact schema at all.
+ */
+export function contactEntity(): JsonLd | null {
+  const c = brand.contact;
+  if (!c || !Object.values(c).some((v) => v !== undefined && v !== "")) return null;
+  const place = Boolean(c.address || c.service_area);
+  const node: JsonLd = { "@type": place ? "LocalBusiness" : "Person", "@id": contactId, name: c.name ?? siteName, url: `${siteUrl}/` };
+  if (c.email) node.email = c.email;
+  if (c.phone) node.telephone = c.phone;
+  if (c.address) {
+    const a = c.address;
+    const postal: JsonLd = { "@type": "PostalAddress" };
+    if (a.street) postal.streetAddress = a.street;
+    if (a.city) postal.addressLocality = a.city;
+    if (a.region) postal.addressRegion = a.region;
+    if (a.postcode) postal.postalCode = a.postcode;
+    if (a.country) postal.addressCountry = a.country;
+    node.address = postal;
+  }
+  if (c.service_area) node.areaServed = c.service_area;
+  if (place && c.hours?.length) node.openingHours = c.hours;
+  if (place) node.image = absolute("/og.png");
+  if (brand.brand.niche) node.description = brand.brand.niche;
+  const sameAs = socialLinks.map(([, url]) => url);
+  if (sameAs.length) node.sameAs = sameAs;
+  return node;
+}
+
 function breadcrumbs(route: Route): JsonLd {
   return {
     "@type": "BreadcrumbList",
@@ -126,6 +165,9 @@ export function schemaFor(route: Route): JsonLd {
   };
   const graph: JsonLd[] = [organization(), { "@type": "WebSite", "@id": websiteId, url: `${siteUrl}/`, name: siteName, publisher: { "@id": orgId } }, page];
 
+  const contactNode = route.kind === "home" || route.kind === "contact" ? contactEntity() : null;
+  if (contactNode) graph.push(contactNode);
+
   if (route.kind === "home") {
     page.about = { "@id": orgId };
     graph.push(faqPage(home.faqs, url));
@@ -154,8 +196,8 @@ export function schemaFor(route: Route): JsonLd {
 /** llms.txt: a plain map of the site for AI assistants (https://llmstxt.org). */
 export function llmsTxt(): string {
   const lines = [`# ${siteName}`, "", `> ${home.description}`, ""];
-  if (brand.site?.offer) lines.push(`Offer: ${brand.site.offer}.`);
-  if (brand.site?.lead_magnet) lines.push(`Free: ${brand.site.lead_magnet}.`);
+  if (offerSummary) lines.push(`Offer: ${offerSummary}.`);
+  if (leadMagnet) lines.push(`Free: ${leadMagnet}.`);
   if (brand.brand.location) lines.push(`Based in ${brand.brand.location}.`);
   lines.push("", "## Pages", "");
   for (const r of routes) lines.push(`- [${r.kind === "home" ? siteName : r.title}](${absolute(r.path)}): ${r.description}`);

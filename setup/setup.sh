@@ -193,6 +193,7 @@ log "    at the exact versions in setup/skills.lock.yaml, into .claude/skills/"
 PLUGINS="superpowers"
 [ "$WANT_SITES" -eq 1 ] && PLUGINS="superpowers, frontend-design"
 log "  Add Claude Code plugins ($PLUGINS) if Claude Code is installed"
+log "  Prepare the PDF builder (PyMuPDF, through uv)"
 log "  Create your keys file .env from .env.example (only if you do not have one)"
 log "  Run a health check and render one test picture"
 log ""
@@ -247,6 +248,10 @@ fi
 if [ "$WANT_SITES" -eq 1 ]; then
   step "Installing the website template packages" "$NPM_FIX" npm --prefix sites/template ci --no-audit --no-fund
 fi
+# PDF product builder: uv fetches PyMuPDF once into its cache (products/_kit/pdfkit.py). Optional, so a failure does not stop setup.
+log ""
+log ">> Preparing the PDF builder (PyMuPDF)"
+uv run --quiet --with "pymupdf>=1.24" python -c "import pymupdf" 2>&1 | tee -a "$LOG" \n  || log "   Not ready yet (no internet?). It is optional: run the setup again later, or the builder fetches it on first use."
 
 # ---------------------------------------------------------------- .env
 

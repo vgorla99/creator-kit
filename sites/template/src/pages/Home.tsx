@@ -1,14 +1,14 @@
-import { brand } from "virtual:brand";
 import { HeroArt } from "../components/HeroArt";
 import { LeadForm } from "../components/LeadForm";
 import { Reveal } from "../components/Reveal";
 import { ButtonLink, Container, Eyebrow, FaqList } from "../components/ui";
 import { home } from "../content";
+import { leadMagnet, offerSummary } from "../site";
 
 const cap = (t: string): string => t.charAt(0).toUpperCase() + t.slice(1);
 
 export function Home() {
-  const magnet = brand.site?.lead_magnet;
+  const magnet = leadMagnet;
   return (
     <>
       <section className="overflow-hidden">
@@ -31,7 +31,7 @@ export function Home() {
       <section id="how" aria-labelledby="how-title" className="scroll-mt-6 bg-dark py-20 text-light">
         <Container>
           <h2 id="how-title" className="text-3xl font-bold sm:text-4xl">{home.offerHeading}</h2>
-          {brand.site?.offer && <p className="mt-3 max-w-2xl text-lg text-light/80">{cap(brand.site.offer)}.</p>}
+          {offerSummary && <p className="mt-3 max-w-2xl text-lg text-light/80">{cap(offerSummary)}.</p>}
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {home.offerSteps.map((step, i) => (
               <Reveal as="li" key={step.title} className="rounded-3xl border border-light/15 p-6">

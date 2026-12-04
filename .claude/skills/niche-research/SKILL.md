@@ -7,7 +7,7 @@ description: Research a creator's niche before building their website or plannin
 
 You are helping a non-developer understand their niche well enough to build a website that gets found and to plan content that answers what people actually ask. Be concrete, cite every source, and never invent numbers.
 
-**Input:** `brand/brand.yaml` (read `brand.niche`, `brand.audience`, `brand.location`, `brand.language`, `site.offer`, `site.lead_magnet`, `references`). If `brand.niche` is missing, ask for it first, in one line, with an example (*hand-built pottery at home, no wheel needed*), or suggest `/brand-intake`.
+**Input:** `brand/brand.yaml` (read `brand.niche`, `brand.audience`, `brand.location`, `brand.language`, `offer.summary`, `offer.products`, `references`). If `brand.niche` is missing, ask for it first, in one line, with an example (*hand-built pottery at home, no wheel needed*), or suggest `/brand-intake`.
 
 **Output:** `sites/research/NICHE.md` (git-ignored: it stays on this computer). Raw notes may go in `sites/research/notes/`.
 
@@ -21,10 +21,10 @@ You are helping a non-developer understand their niche well enough to build a we
 
 ## Steps
 
-1. **Frame it** (no searching yet). Write down, in one line each: who the audience is, what they want to achieve, what they are afraid of or stuck on, and what the creator sells (`site.offer`). Show this to the creator and ask: "Is this right?"
+1. **Frame it** (no searching yet). Write down, in one line each: who the audience is, what they want to achieve, what they are afraid of or stuck on, and what the creator sells (`offer.summary`). Show this to the creator and ask: "Is this right?"
 
 2. **Competitors (5 to 8).** Search for the offer the way a customer would ("online pottery class for beginners", "learn pottery at home"). Include:
-   - 3 to 5 sites that sell something close to `site.offer`;
+   - 3 to 5 sites that sell something close to `offer.summary`;
    - 1 or 2 big content sites that rank for the niche (blogs, magazines, forums);
    - accounts in `references` that have a website.
    For each: URL, what they sell and the price range if public, their main promise (headline), their lead magnet, what their site does well, what it does badly (slow, vague, no answers, no proof). Then send the five-line check-in.

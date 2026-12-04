@@ -58,8 +58,14 @@ reels/style/*
 !.claude/skills/post-video/
 !.claude/skills/content-calendar-from-analytics/
 !.claude/skills/broll-scout/
+!.claude/skills/dm-autoreplies/
+!.claude/skills/product-builder/
 .claude/settings.local.json
 .claude/worktrees/
 setup/.cache/
 setup/logs/
 setup/.choices.json
+
+# PDF products: the PDF and its HTML are rebuilt from text/ (render.py)
+products/*/*.pdf
+products/*/build/*.html

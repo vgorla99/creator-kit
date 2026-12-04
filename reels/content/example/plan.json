@@ -64,7 +64,13 @@
       "slug": "carousel-demo",
       "date": "2026-01-02",
       "title": "Carousel demo",
-      "slides": ["THREE SLIDES | A carousel from the plan", "Slide two | Head and sub, split by a pipe", "Slide three | Link in bio"],
+      "slides": [
+        { "layout": "cover", "text": "AIR-DRY CLAY | What nobody tells you" },
+        { "layout": "list", "text": "Score and slip every join | Scratch both sides, add a dab of wet clay, press" },
+        { "layout": "myth-fact", "text": "Thicker pieces are stronger | Even walls are: thick spots crack as they dry" },
+        { "layout": "stat", "text": "10 | tools you already have in your kitchen" },
+        { "layout": "cta", "text": "Comment TOOLS | and get the free kitchen-tools guide" }
+      ],
       "caption": "Demo carousel caption.",
       "hashtags": ["#demo", "#carousel"]
     }

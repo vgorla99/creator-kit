@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.1.0: sell and automate (2026-12)
+
+### Added
+
+- **Offer and contact in `brand/brand.yaml`.** An `offer` block lists your products (free guide or paid, keyword, checkout, prices per region) and a `contact` block holds the details for listings. `npm run brand:check` checks both; the old `site.offer` and `site.lead_magnet` still work and print a warning.
+- **`/dm-autoreplies`.** Comment-to-DM with CreatorFlow (free plan: 500 DMs a month), ManyChat as an alternative, and a branded page of saved replies. Guide: [Comment to DM](docs/dm-automation.md).
+- **`/product-builder`.** A PDF engine in `products/_kit/` and an example guide for Kiln Hour. Facts carry a source tag, and `check.py` fails a guide whose tag has no entry in `sources.md` or whose safety page has no Safety section. Guide: [PDF guides](docs/product-builder.md).
+- **Selling guide.** systeme.io, Gumroad, Hotmart and Stripe Payment Links side by side, and prices per region from World Bank price levels: [Selling](docs/selling.md).
+- **Get found.** The site writes LocalBusiness or Person structured data from `contact`; `npm run get-found` prints a filled-in launch checklist: [Get found](docs/get-found.md).
+- **Carousel layouts.** Each slide in `plan.json` can pick `cover`, `list`, `myth-fact`, `stat` or `cta`.
+- **Postiz notes.** Carousel uploads and the hourly API limit, checked against the Postiz source.
+
+### Removed
+
+- The last Publora code. Posting is Postiz or by hand.
+
 ## v2.0.0: Creator Kit (2026-11)
 
 ReelsMaker becomes **Creator Kit**: one brand file in, reels and websites out. The repository was renamed from `reelsmaker`; old links redirect.

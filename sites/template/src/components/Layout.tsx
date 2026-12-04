@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { brand } from "virtual:brand";
-import { routes, socialLinks } from "../site";
+import { offerSummary, routes, socialLinks } from "../site";
 
 function Wordmark({ suffixClass = "text-tertiary" }: { suffixClass?: string }) {
   const mark = brand.visual.wordmark;
@@ -48,7 +48,7 @@ export function Layout({ current, children }: { current: string; children: React
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6">
           <div>
             <p className="font-display text-xl font-bold"><Wordmark suffixClass="text-primary" /></p>
-            {brand.site?.offer && <p className="mt-2 max-w-sm text-light/80">{brand.site.offer.charAt(0).toUpperCase() + brand.site.offer.slice(1)}.</p>}
+            {offerSummary && <p className="mt-2 max-w-sm text-light/80">{offerSummary.charAt(0).toUpperCase() + offerSummary.slice(1)}.</p>}
           </div>
           <div className="grid gap-6 sm:justify-items-end">
             {socials.length > 0 && (

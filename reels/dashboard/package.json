@@ -1,6 +1,6 @@
 {
   "name": "@creator-kit/dashboard",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Local dashboard to plan, review and track reels: Library, Calendar, Performance, Postiz analytics, Style",
   "license": "MIT",

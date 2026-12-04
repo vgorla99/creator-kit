@@ -1,6 +1,6 @@
 {
   "name": "creator-kit",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Creator Kit: one brand file in, motion-graphics reels (and soon websites) out",
   "license": "MIT",
@@ -14,6 +14,7 @@
   "scripts": {
     "doctor": "node setup/doctor.mjs",
     "brand:check": "node scripts/brand-check.mjs",
+    "get-found": "node scripts/get-found.mjs",
     "start": "npm run start -w reels/studio-remotion",
     "starter": "npm run reel -w reels/studio-remotion -- Starter",
     "new": "npm run new -w reels/studio-remotion --",
@@ -24,7 +25,6 @@
     "broll": "npm run broll -w reels/studio-remotion --",
     "library": "npm run library -w reels/studio-remotion --",
     "vo": "npm run vo -w reels/studio-remotion --",
-    "publora": "npm run publora -w reels/studio-remotion --",
     "fonts": "npm run fonts -w reels/studio-remotion",
     "typecheck": "npm run typecheck -w reels/studio-remotion",
     "check:captions": "npm run check:captions -w reels/studio-remotion",

@@ -9,7 +9,7 @@ You are building a fast, findable website for a non-developer. They can follow s
 
 ## What exists already
 
-- `brand/brand.yaml`: name, colours, fonts, socials, and the `site` block (`domain`, `pages`, `offer`, `lead_magnet`). The site reads it at build time; colours and fonts need no code changes.
+- `brand/brand.yaml`: name, colours, fonts, socials, the `site` block (`domain`, `pages`), the `offer` block (`summary`, the `lead_magnet` product's `pitch`) and `contact`. The site reads it at build time; colours and fonts need no code changes.
 - `sites/template/`: the site.
   - `src/content.ts`: **every word a visitor reads** that is not a brand fact. Most builds only change this file.
   - `src/site.ts`: the page list (`routes`), titles and descriptions for search results, and the JSON-LD for each page.
@@ -74,8 +74,10 @@ Walk them through `docs/sites-launch.md`, one section at a time, and tick these 
 - [ ] Deployed to Cloudflare Pages; the `pages.dev` link works
 - [ ] Domain connected; `https://` works with and without `www`
 - [ ] Search Console verified; `sitemap.xml` submitted
-- [ ] Optional: Bing Webmaster Tools imported from Search Console (Bing feeds several AI assistants)
+- [ ] Optional: Bing Webmaster Tools imported from Search Console
 - [ ] Share link tested (the preview card shows title, text and image)
+
+Then run `npm run get-found` (from the repo root) and show them its output: the same name and details for every listing, Bing, Rich Results Test, Google Business Profile and Apple Business Connect only if `contact` has an address or service area, profile links and AI search. Walk it with `docs/get-found.md`. If `contact` is missing and they meet people in person, suggest `/brand-intake` to add it; the site's LocalBusiness data comes from it.
 
 ## 5. Monthly loop (Search Console)
 

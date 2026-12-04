@@ -487,5 +487,22 @@ Postiz ships updates often. Once a month is plenty.
 | A channel connected but posts fail | Instagram: check you're an Instagram Tester (12.3). TikTok: unaudited apps can only post privately (12.4). |
 | YouTube asks to reconnect every week | Expected in Google's Testing mode (12.2). |
 | Changed a setting but nothing happened | You need `sudo docker compose down && sudo docker compose up -d` after every change. |
+| Scheduling fails with 429 or "ThrottlerException" | You hit the hourly API limit. See below. |
+
+### The hourly API limit (`API_LIMIT`)
+
+Postiz caps how many posts its API creates per hour. Claude schedules through that API, so a busy week of carousels can hit the cap. The setup in section 8 sets `API_LIMIT: 30` in `docker-compose.yaml` (Postiz's own default without that line is 90).
+
+What counts: in current Postiz, only creating a post and posting a public comment. Uploading the slides of a carousel doesn't count, so one carousel uses 1 of the 30. Older Postiz versions also counted every upload: a 9-slide carousel then used 10. If you're on an older version, update (section 14) or raise the limit.
+
+To raise it to 100 an hour:
+
+```bash
+cd ~/postiz-docker-compose && sed -i 's/API_LIMIT: .*/API_LIMIT: 100/' docker-compose.yaml && grep -n API_LIMIT docker-compose.yaml && sudo docker compose down && sudo docker compose up -d
+```
+
+**You should see** `API_LIMIT: 100`, then the containers restarting. The limit only protects your own server, so a higher number is fine for one person.
+
+Checked on 2026-12-02 in the Postiz source: the limit and its default of 90 in [app.module.ts](https://github.com/gitroomhq/postiz-app/blob/55e3baa09559e128274357db5310feb42d3f6e52/apps/backend/src/app.module.ts), what counts in [throttler.provider.ts](https://github.com/gitroomhq/postiz-app/blob/55e3baa09559e128274357db5310feb42d3f6e52/libraries/nestjs-libraries/src/throttler/throttler.provider.ts), and `API_LIMIT: 30` in the shipped [docker-compose.yaml](https://github.com/gitroomhq/postiz-app/blob/55e3baa09559e128274357db5310feb42d3f6e52/docker-compose.yaml). Also in the [public API docs](https://docs.postiz.com/public-api).
 
 More help: the [Postiz docs](https://docs.postiz.com) and the Postiz community Discord linked from them.
