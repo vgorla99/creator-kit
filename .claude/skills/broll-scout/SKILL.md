@@ -85,3 +85,7 @@ Source pages are the final word: Pexels licence `pexels.com/license`, Pixabay `p
 - Don't use YouTube, TikTok, Instagram or random websites: no licence to reuse.
 - Don't download clips nobody picked, and don't run dozens of searches in a loop (each source has rate limits).
 - Don't put API keys anywhere except `.env`.
+
+## Not get-brolls
+
+`broll-scout` is Creator Kit's own skill. It is not based on get-brolls by Engenheiro de Vídeo, which is a separate, proprietary product (see [CREDITS.md](../../../CREDITS.md)). Never install, copy or call get-brolls from the kit. A creator who wants it needs the author's permission first.

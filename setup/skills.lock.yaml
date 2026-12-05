@@ -16,7 +16,7 @@
 #
 # Verified 2026-11-23. Left out on purpose (see CREDITS.md):
 #   story-audit (Ootto-AI/claude-story-audit: no licence), remotion-captions
-#   (remotion-dev/skills: no licence), get-brolls (needs its author's licence),
+#   (remotion-dev/skills: no licence), get-brolls (proprietary since 2026-11-26, needs the author's written permission),
 #   embedded-captions / music-to-video / talking-head-recut (removed upstream;
 #   captions now live in the hyperframes skill's references/captions.md).
 
